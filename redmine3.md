@@ -77,7 +77,7 @@ gitlab インストール
     ##! For more details on configuring external_url see:
     ##! https://docs.gitlab.com/omnibus/settings/configuration.html#configuring-the-external-url-for-gitlab
     external_url 'http://ホスト名:8000/gitlab'
-
+    
     gitlab_rails['time_zone'] = 'Asia/Tokyo'
 
 ファイアウォール設定
@@ -134,6 +134,8 @@ wget インストール
     Backtrace for gem load error is:
 
 ## OAuth 認証共通化
+
+Redmine ユーザーで Gitlab ログイン
 
 参考サイト  
 [RedmineのアカウントでGitLabにログインする設定（OAuth認証）](http://kengo700.hatenablog.com/entry/2016/03/28/Redmine%E3%81%AE%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%A7GitLab%E3%81%AB%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%99%E3%82%8B%E8%A8%AD%E5%AE%9A%EF%BC%88OAuth%E8%AA%8D%E8%A8%BC%EF%BC%89)
@@ -222,7 +224,7 @@ devise.rb ファイルの編集
       require 'devise/orm/active_record'
     
       config.omniauth :redmine, "「メモした Consumer Key」", "「メモした Consumer Secret」", :redmine_base_url => "http://ホスト名/redmine/"
-    
+
 インストールとプリコンパイル
 
     # cd /opt/gitlab/embedded/service/gitlab-rails
@@ -243,4 +245,53 @@ Gitlab 起動
 
     # gitlab-ctl start
 
+Gitlab ログイン画面から「Sign in with Redmine」ボタン押下し  
+「許可」ボタン押下して Gitlab にログインする
+
+    Redmine に未ログイン状態の場合、Redmine の ID/PW 入力画面が表示されるので
+    Redmine の ID/PW でログイン後、「許可」ボタン押下
+
+
+## リポジトリ共通化
+
+redmine 実行 apache ユーザ に git root グループを追加
+
+    # usermod -aG git apache
+    # usermod -aG root apache
+
+Gitlab リポジトリパスのパーミッション変更
+
+    # chmod 770 /var/opt/gitlab/git-data
+
+Redmine 再起動
+
+    # touch /var/lib/redmine/tmp/restart.txt
+
+Redmine プロジェクトの設定 -> リポジトリ タブを開き、「新しいリポジトリ」を追加  
+**プロジェクト毎に設定必要**
+
+| 項目                   | 入力値                                                                          |
+|------------------------|---------------------------------------------------------------------------------|
+| バージョン管理システム | Git                                                                             |
+| メインリポジトリ       | チェック                                                                        |
+| 識別子                 | 適当な名前                                                                      |
+| リポジトリのパス       | /var/opt/gitlab/git-data/repositories/Gitlabグループ名/Gitlabプロジェクト名.git |
+| パスのエンコーディング | 未設定（デフォルト値有効）                                                      |
+
+
+## Issue 連携
+
+Gitlab Issue を Redmine Issue に連携
+
+Gitlab プロジェクトの「Integrations」を開き、画面下部の「Redmine issue tracker」を設定  
+**プロジェクト毎に設定必要**
+
+| 項目          | 入力値                                                                |
+|---------------|-----------------------------------------------------------------------|
+| Active        | チェック                                                              |
+| トリガー      | チェック                                                              |
+| Description   | Redmine issue tracker                                                 |
+| Project url   | http://ホスト名/redmine/projects/Redmineプロジェクト識別子/issues     |
+| Issues url    | http://ホスト名/redmine/issues/:id                                    |
+| New issue url | http://ホスト名/redmine/projects/Redmineプロジェクト識別子/issues/new |
 
