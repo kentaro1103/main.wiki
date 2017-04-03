@@ -15,7 +15,7 @@
 - Redmine 3.3.2.stable.16384
 - GitLab Community Edition 8.17.3 f0c970e
 
-[前へ](redmine3_customize)
+[前へ](redmine3)
 
 ## ５.OAuth 認証共通化
 
@@ -163,6 +163,30 @@ Redmine プロジェクトの設定 -> リポジトリ タブを開き、「新�
 | 識別子                 | 適当な名前                                                                      |
 | リポジトリのパス       | /var/opt/gitlab/git-data/repositories/Gitlabグループ名/Gitlabプロジェクト名.git |
 | パスのエンコーディング | 未設定（デフォルト値有効）                                                      |
+
+### コミット内容を Redmine チケットに即時反映する
+
+Redmine 設定
+
+管理 > 設定の「リポジトリ」タブを開き
+1. 「リポジトリ管理用のWebサービスを有効にする」を ON にする
+1. 「APIキー」ラベル右にある「キーの生成」をクリックする
+1. Redmine リポジトリ API キーを確認する
+
+git フックスクリプトを追加  
+**プロジェクト毎に設定必要**
+
+参考サイト  
+[git pushした際にRedmine側の「リポジトリ」の情報も更新する](http://blog.iss.ms/2011/08/30/125938)
+
+    # su - git
+    # cd /var/opt/gitlab/git-data/repositories/グループ名/プロジェクト名.git
+    # mkdir custom_hooks
+    # vi custom_hooks/post-receive
+
+    wget -q -O /dev/null http://ホスト名/redmine/sys/fetch_changesets?key=「Redmine リポジトリ API キー」&id=「Redmine プロジェクト識別子」
+
+    # chmod u+x custom_hooks/post-receive
 
 
 ## ７.Issue 連携
