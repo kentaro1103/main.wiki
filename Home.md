@@ -1,2 +1,1 @@
-Welcome to the main wiki!
-追加
+[CentOS 7.3 に Redmine、Gitlab セットアップし連携する](redmine/README)
