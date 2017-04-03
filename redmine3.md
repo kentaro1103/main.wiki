@@ -1,11 +1,11 @@
 # CentOS 7.3 に Redmine、Gitlab セットアップし連携する
 
 ## 概要
-1. [CentOS 7.3 セットアップ](#CentOS 7.3（最小限のインストール）セットアップ)
-1. [Redmine セットアップ](#Redmineセットアップ)
-1. [Gitlab セットアップ](#Gitlab セットアップ)
-1. [Gitlab 日本語化](#Gitlab 日本語化)
-1. [OAuth 認証共通化 - Redmine ユーザーで Gitlab ログイン](#OAuth 認証共通化)
+1. CentOS 7.3 セットアップ
+1. Redmine セットアップ
+1. Gitlab セットアップ
+1. Gitlab 日本語化
+1. OAuth 認証共通化 - Redmine ユーザーで Gitlab ログイン
 1. リポジトリ共通化
 1. Issue 連携 - Gitlab Issue を Redmine Issue に連携
 
