@@ -30,6 +30,7 @@ Ansible プレイブックを利用したセットアップ
 - [RedmineをCentOSに自動インストールためのAnsibleプレイブック](https://github.com/farend/redmine-centos-ansible)
 
 インストール直後の CentOS 7.3 に root でログイン
+
     # yum install -y epel-release
     # yum install -y ansible git
     # git clone https://github.com/farend/redmine-centos-ansible.git
@@ -226,4 +227,20 @@ devise.rb ファイルの編集
 
     # cd /opt/gitlab/embedded/service/gitlab-rails
     # bundle install
+
+**Gitlab の bundle でエラーになる場合**
+
+参考サイト  
+[gitlab 入れて bundle まわすと多分遭遇する](http://d.hatena.ne.jp/donbulinux/20150707/1436267028)
+
+エラー解消して bundle install
+
+    # yum install icu.x86_64 libicu-devel.x86_64
+    # yum install cmake
+    # bundle install
+
+Gitlab 起動
+
+    # gitlab-ctl start
+
 
