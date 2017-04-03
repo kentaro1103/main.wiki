@@ -1,1 +1,1 @@
-[CentOS 7.3 に Redmine、Gitlab セットアップし連携する](redmine/README)
+[CentOS 7.3 に Redmine、Gitlab セットアップし連携する](README)

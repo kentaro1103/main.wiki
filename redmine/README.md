@@ -2,7 +2,7 @@
 
 ## 概要
 1. [CentOS 7.3 セットアップ](#CentOS 7.3（最小限のインストール）セットアップ)
-1. [Redmine セットアップ](#Redmine セットアップ)
+1. [Redmine セットアップ](#Redmineセットアップ)
 1. [Gitlab セットアップ](#Gitlab セットアップ)
 1. [Gitlab 日本語化](#Gitlab 日本語化)
 1. [OAuth 認証共通化 - Redmine ユーザーで Gitlab ログイン](#OAuth 認証共通化)
@@ -20,7 +20,7 @@
 - [CentOS 7 インストール　Linuxを始めるにはインストールからがお勧め
 ](http://www.rem-system.com/centos-install/)
 
-## Redmine セットアップ
+## Redmineセットアップ
 Ansible プレイブックを利用したセットアップ  
 最小構成でインストールした CentOS に Redmine を自動インストールするための Ansible プレイブック。  
 コマンド５個実行するだけで、あとはしばらく放置すればインストールが完了。
